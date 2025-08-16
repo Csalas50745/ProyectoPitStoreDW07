@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" lang="es">
+  <head th:replace="~{layout/plantilla :: head}"></head>
+  <body>
+    <header th:replace="~{layout/plantilla :: header}"></header>
+    <main class="container py-4">
+      <h1 class="h3">Carrito</h1>
+      <div th:if="${#lists.isEmpty(items)}" class="alert alert-info">Tu carrito está vacío.</div>
+      <table th:if="${!#lists.isEmpty(items)}" class="table align-middle">
+        <thead><tr><th>Producto</th><th style="width:220px">Cantidad</th><th>Precio</th><th>Subtotal</th><th></th></tr></thead>
+        <tbody>
+          <tr th:each="it : ${items}">
+            <td><img th:src="${it.imagenUrl} ?: @{/img/placeholder.png}" style="height:40px; margin-right:8px;"> <span th:text="${it.nombre} ?: 'Producto'"></span></td>
+            <td>
+              <form method="post" th:action="@{/carrito/actualizar}" class="d-flex gap-2">
+                <input type="hidden" name="idProducto" th:value="${it.idProducto}">
+                <input type="number" min="1" class="form-control" name="cantidad" th:value="${it.cantidad} ?: 1">
+                <button class="btn btn-sm btn-secondary" type="submit">Actualizar</button>
+              </form>
+            </td>
+            <td th:text="${it.precio != null ? #numbers.formatDecimal(it.precio,0,'POINT',2,'COMMA') : '0.00'}"></td>
+            <td th:text="${it.subtotal != null ? #numbers.formatDecimal(it.subtotal,0,'POINT',2,'COMMA') : '0.00'}"></td>
+            <td>
+              <form method="post" th:action="@{/carrito/eliminar}">
+                <input type="hidden" name="idProducto" th:value="${it.idProducto}">
+                <button class="btn btn-sm btn-outline-danger" type="submit">Eliminar</button>
+              </form>
+            </td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <th colspan="3" class="text-end">Total</th>
+            <th th:text="${total} != null ? #numbers.formatDecimal(total,0,'POINT',2,'COMMA') : '0.00'"></th>
+            <th>
+              <form method="post" th:action="@{/carrito/vaciar}"><button class="btn btn-sm btn-outline-dark" type="submit">Vaciar</button></form>
+            </th>
+          </tr>
+        </tfoot>
+      </table>
+    </main>
+    <footer th:replace="~{layout/plantilla :: footer}"></footer>
+  </body>
+</html>

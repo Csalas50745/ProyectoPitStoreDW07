@@ -1,0 +1,50 @@
+  <!DOCTYPE html>
+  <html lang="es" xmlns:th="http://www.thymeleaf.org">
+  <head th:replace="~{layout/plantilla :: head('Inicio')}"></head>
+  <body>
+    <div th:replace="~{layout/plantilla :: navbar}"></div>
+    <main class="container py-5">
+  <div class="p-5 mb-4 bg-light rounded-3">
+    <div class="container-fluid py-5">
+      <h1 class="display-6 fw-bold">¡Bienvenido a PitStoreDW!</h1>
+      <p class="col-md-8 fs-5">Explora nuestro catálogo, administra productos y categorías.</p>
+      <div class="d-flex gap-2">
+        <a class="btn btn-primary btn-lg" th:href="@{/catalogo}">Ver catálogo</a>
+        <a class="btn btn-outline-secondary btn-lg" th:href="@{/productos}">Administrar productos</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-3">
+    <div class="col-md-4">
+      <div class="card h-100">
+        <div class="card-body">
+          <h5 class="card-title">Catálogo</h5>
+          <p class="card-text">Filtra por categoría, marca y precio.</p>
+          <a class="btn btn-sm btn-primary" th:href="@{/catalogo}">Ir al catálogo</a>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card h-100">
+        <div class="card-body">
+          <h5 class="card-title">Productos</h5>
+          <p class="card-text">Crea, edita, elimina y activa/inactiva productos.</p>
+          <a class="btn btn-sm btn-primary" th:href="@{/productos}">Gestionar productos</a>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card h-100">
+        <div class="card-body">
+          <h5 class="card-title">Categorías</h5>
+          <p class="card-text">Administra categorías del catálogo.</p>
+          <a class="btn btn-sm btn-primary" th:href="@{/categorias}">Gestionar categorías</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+    <div th:replace="~{layout/plantilla :: footer}"></div>
+  </body>
+  </html>

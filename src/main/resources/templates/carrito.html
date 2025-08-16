@@ -1,0 +1,61 @@
+    <!DOCTYPE html>
+    <html lang="es" xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{layout/plantilla :: head('Carrito')}"></head>
+    <body>
+      <div th:replace="~{layout/plantilla :: navbar}"></div>
+      <main class="container py-4">
+  <h1 class="h4 mb-3">Tu carrito</h1>
+  <div class="alert alert-info" th:if="${items == null or #lists.isEmpty(items)}">Tu carrito está vacío.</div>
+  <div th:if="${items != null and !#lists.isEmpty(items)}">
+    <div class="table-responsive bg-white rounded shadow-sm">
+      <table class="table align-middle mb-0">
+        <thead class="table-light">
+          <tr><th style="width:80px">Imagen</th><th>Producto</th><th style="width:140px" class="text-end">Precio</th><th style="width:120px" class="text-center">Cant.</th><th style="width:140px" class="text-end">Subtotal</th><th style="width:120px">Acciones</th></tr>
+        </thead>
+        <tbody>
+          <tr th:each="i : ${items}">
+            <td>
+              <img th:if="${i.producto == null or #strings.isEmpty(i.producto.imagen)}" th:src="@{/img/placeholder.png}" alt="Producto" class="img-thumbnail" style="width:72px;height:72px;object-fit:cover;">
+              <img th:unless="${i.producto == null or #strings.isEmpty(i.producto.imagen)}" th:src="${i.producto.imagen}"
+                   th:alt="${i.producto != null and !#strings.isEmpty(i.producto.descripcion) ? i.producto.descripcion : 'Producto'}"
+                   class="img-thumbnail" style="width:72px;height:72px;object-fit:cover;">
+            </td>
+            <td>
+              <div class="fw-semibold" th:text="${i.producto != null and !#strings.isEmpty(i.producto.descripcion) ? i.producto.descripcion : 'Producto'}">Producto</div>
+              <div class="text-muted small" th:if="${i.producto != null and i.producto.marca != null and i.producto.marca != ''}">
+                <span th:text="${i.producto.marca}">Marca</span>
+              </div>
+            </td>
+            <td class="text-end"><span th:text="${#numbers.formatDecimal((i.producto == null or i.producto.precio == null ? 0 : i.producto.precio), 1, 'POINT', 2, 'COMMA')}">0.00</span></td>
+            <td class="text-center"><span th:text="${i.cantidad != null ? i.cantidad : 0}">1</span></td>
+            <td class="text-end"><span th:text="${#numbers.formatDecimal(((i.producto == null or i.producto.precio == null ? 0 : i.producto.precio) * (i.cantidad == null ? 0 : i.cantidad)), 1, 'POINT', 2, 'COMMA')}">0.00</span></td>
+            <td>
+              <form method="post" th:action="@{/carrito/eliminar}" class="d-inline">
+                <input type="hidden" name="idProducto" th:value="${i.producto != null ? i.producto.idProducto : 0}">
+                <input type="hidden" th:if="${_csrf != null}" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+                <button class="btn btn-sm btn-outline-danger">Quitar</button>
+              </form>
+            </td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="4" class="text-end fw-semibold">Total</td>
+            <td class="text-end fw-bold"><span th:text="${#numbers.formatDecimal((total == null ? 0 : total), 1, 'POINT', 2, 'COMMA')}">0.00</span></td>
+            <td></td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+    <div class="d-flex justify-content-between mt-3">
+      <a class="btn btn-outline-secondary" th:href="@{/catalogo}">Seguir comprando</a>
+      <form method="post" th:action="@{/carrito/vaciar}">
+        <input type="hidden" th:if="${_csrf != null}" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+        <button class="btn btn-outline-danger">Vaciar carrito</button>
+      </form>
+    </div>
+  </div>
+</main>
+      <div th:replace="~{layout/plantilla :: footer}"></div>
+    </body>
+    </html>

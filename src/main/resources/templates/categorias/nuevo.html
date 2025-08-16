@@ -1,0 +1,18 @@
+    <!DOCTYPE html>
+    <html lang="es" xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{layout/plantilla :: head('Nueva categoría')}"></head>
+    <body>
+      <div th:replace="~{layout/plantilla :: navbar}"></div>
+      <main class="container py-4">
+  <h1 class="h4 mb-3">Nueva categoría</h1>
+  <form method="post" th:action="@{/categorias}">
+    <input type="hidden" th:if="${_csrf != null}" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+    <div class="mb-3"><label class="form-label">Descripción</label><input class="form-control" name="descripcion" required></div>
+    <div class="mb-3"><label class="form-label">Imagen (URL opcional)</label><input class="form-control" name="imagen" placeholder="https://..."></div>
+    <div class="form-check mb-3"><input class="form-check-input" type="checkbox" name="activo" id="activo" checked><label class="form-check-label" for="activo">Activo</label></div>
+    <div class="d-flex gap-2"><button class="btn btn-primary">Guardar</button><a class="btn btn-outline-secondary" th:href="@{/categorias}">Volver</a></div>
+  </form>
+</main>
+      <div th:replace="~{layout/plantilla :: footer}"></div>
+    </body>
+    </html>
